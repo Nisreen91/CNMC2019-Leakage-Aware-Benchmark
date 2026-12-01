@@ -1,0 +1,44 @@
+{
+ "spec": {
+  "exp": "VITREF",
+  "model": "ViT-Tiny",
+  "arm": "S",
+  "fold": 2,
+  "seed": 42,
+  "hp_idx": -1,
+  "stain": "none"
+ },
+ "run_id": "VITREF__ViT-Tiny__S2__s42__hp-1__none",
+ "output_bytes": {
+  "npz": 27663,
+  "pt": 11099475
+ },
+ "hp": {
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "layer_decay": 1.0,
+  "max_epochs": 8,
+  "patience": 3,
+  "warmup_epochs": 0,
+  "cosine": false
+ },
+ "schedule": {
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "layer_decay": 1.0,
+  "max_epochs": 8,
+  "patience": 3,
+  "warmup_epochs": 0,
+  "cosine": false
+ },
+ "best_epoch": 8,
+ "epochs_run": 8,
+ "inner_val_auroc": 0.9429698216735254,
+ "inner_val_logloss": 0.2911679872364065,
+ "train_sec": 250.72976112365723,
+ "total_sec": 261.6392869949341,
+ "device": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "pretrained": true,
+ "finished": "2026-11-29 01:36:10"
+}

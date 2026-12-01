@@ -1,0 +1,21 @@
+{
+ "archive": "leap_code.zip (v3)",
+ "archive_sha256": "924158233e449b6c0b4085c7902ba610dae864615f5461e1a9c0e8f51c7c7b95",
+ "files": {
+  "src/leap/__init__.py": "91c6ae2f727fff89f3144b075f1a67e47c198ac3813a4c4088e723f2de4f3b9a",
+  "src/leap/classical.py": "3f18693a0d6e5c5f0ff7dc62ea965a470f851eb9008b434a8a55ed4e16509f1f",
+  "src/leap/complexity.py": "a00c07a3766c66ef62b5ed0e064afd4967e2dbf6cf5e2c0a86e9449ba70abbcf",
+  "src/leap/config.py": "c2aff026b06282619bb66f471ca7a113e1e3ff1327d672831b001a46fbf4e080",
+  "src/leap/data.py": "d74877c5e103d12bdc8b2c55fa088f19e5339dee19f68cd58b2ebfbbf734718d",
+  "src/leap/evaluate.py": "715a80edd463ed24943406bd9a27aff612b43a4cfc9405058581873d0bf1cdca",
+  "src/leap/models.py": "172ecbb655f3b3cb37fc298424504af686606e633b39d36c7106015b385953c3",
+  "src/leap/pipeline.py": "c1e688c301aeaa2814358b40a530dbabd366711dbb75bae0707986bbef63140a",
+  "src/leap/splits.py": "4687997c3c42eeebb36520d541ad620131975fe305680c8ae1de310a5a2d4e4e",
+  "src/leap/train.py": "5469554bea70bfdccbee27ccecb272cfdc7022c6721b6455e7c3420d3fb44680",
+  "tests/mkzip.py": "b3b48f78808d83e3021990418d8abca2bb10b7569f14f863ad069786ea9abac2",
+  "tests/run1.py": "f84997625ffc7b67e565dc873b541e9a4158af35cabfc2dab9c6ca8f3934cde1",
+  "README.md": "9a10588be408864184674ac54fe6e949272c32d7e3b272f1afdd4ce5fd6b2d98",
+  "requirements.txt": "62e398b3fd4f2b34157cd82bf49ec880e6e93838c0ddc770fa5cee2a1fd56a5c",
+  "LEAP_Framework_Specification.md": "03e6debc9e39ca892dabe3c7fbd571766ac1cb7e9d8aa6bb728d4ddd8d686989"
+ }
+}

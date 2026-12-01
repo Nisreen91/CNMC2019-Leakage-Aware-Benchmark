@@ -1,0 +1,5 @@
+partition,cells,cells_ALL,cells_normal,subjects,subjects_ALL,subjects_normal,cells_per_subject_median,cells_per_subject_min,cells_per_subject_max,cells_per_subject_IQR
+fold_0,3527,2397,1130,28,19,9,101.0,9,404,66-157
+fold_1,3581,2418,1163,14,11,3,195.5,53,757,145-368
+fold_2,3553,2457,1096,31,17,14,99.0,9,327,34-178
+holdout,1867,1219,648,28,13,15,42.5,5,262,19-87

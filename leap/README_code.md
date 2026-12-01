@@ -1,0 +1,39 @@
+# LEAP code (Scientific Reports major revision)
+
+LEAP: Leakage Evaluation Across the Pipeline. Implements `00_LEAP_Framework_Specification`.
+
+## Layout
+- `src/leap/` Python package (zipped as `Scientific_Reports_Revision_2026/02_Source_Code/leap_code.zip`; each notebook extracts it and logs its SHA-256).
+  - `config.py` fixed design: models, seeds, grids, schedules, paths.
+  - `data.py` SHA-256 check, extraction (training folds + preliminary hold-out; final-phase test set not used), manifest, 224x224 uint8 cache, Macenko, HED augmentation, dataset.
+  - `splits.py` arm S and arm R outer/inner splits with leakage checks.
+  - `models.py` timm models, AdamW with optional layer-wise decay, warm-up + cosine.
+  - `train.py` deep runs, registry, resume, logits and fp16 checkpoints, block enumeration.
+  - `classical.py` frozen EfficientNet-B0 features, LightGBM, RBF-SVM.
+  - `evaluate.py` Platt, Youden, cell and patient metrics, leakage quantities, two-level bootstrap, Holm.
+  - `complexity.py` parameters, FLOPs, ms/image.
+  - `pipeline.py` one-call preparation used by the notebooks.
+- `notebooks/` `LEAP_Runner.ipynb` (GPU, one block per session), `LEAP_Classical.ipynb` (CPU), `LEAP_Analysis.ipynb` (CPU).
+- `tests/` synthetic smoke test (`mkzip.py` builds a fake archive with the real folder layout; `run1.py` runs every block end to end on CPU with random weights).
+
+## Run order
+1. Runner `E0a`, then `E0b` (tuning, seed 42; selected run = seed-42 main run).
+2. Runner `E1`, `E2` (seeds 123, 2024, 7, 77 with the selected setting per arm and fold).
+3. Runner `E3` (stain ablation), `VITREF`, `COMPLEXITY`.
+4. Classical notebook (CPU; independent of steps 1 to 3).
+5. Analysis notebook (CPU; saved logits only).
+
+## Implementation decisions not stated explicitly in the specification
+1. Early stopping and best-epoch selection use inner-validation AUROC (same criterion as tuning).
+2. Transformer weight decay is 0.05 for all four transformer settings.
+3. Internal CV AUROC = mean of the three per-fold AUROCs on the outer held-out folds (raw logits; AUROC is invariant to Platt).
+4. Classical models are fitted on the inner-training split only, as the deep models are. LightGBM keeps the original settings (400 trees, subsample 0.8, colsample 0.8, balanced weights) and adds `subsample_freq=1`, so bagging is active. RBF-SVM: StandardScaler + SVC(gamma="scale", balanced), decision function, no internal Platt.
+5. Uncalibrated probability = sigmoid of the logit. For RBF-SVM the decision function is not a probability, so its pre-calibration Brier and ECE are not reported.
+6. Macenko reference = median stain matrix and 99th-percentile concentrations of 200 development images (seed 42). Background pixels (max channel <= 20) are excluded and left unchanged. Images where estimation fails keep the raw image; the count is logged.
+7. Bootstrap p-value: two-sided percentile rule, 2 x min(P(d <= 0), P(d >= 0)). Thresholds stay fixed inside the bootstrap.
+8. Completion check: a run counts as complete only if its registry entry exists and its outputs (predictions; checkpoint for deep models) exist with the byte sizes recorded at save time (older entries: files opened and checked). Otherwise the run is redone. Resumption is per run, not per epoch.
+9. Numerics: the per-epoch inner-validation AUROC used for early stopping and tuning applies a float32 sigmoid to the logits; for |logit| > ~16.6 this saturates (NumPy may warn 'overflow encountered in exp'). Checked on 128 saved runs (Nov 27): all saved logits finite (max |z| 181.9; 1.45% beyond float32 saturation); AUROC recomputed from float64 logits differs from the logged value by at most 6.4e-5; tuning selection identical in all 30 complete groups. Training code left unchanged so every run uses the same criterion. Evaluation (evaluate.py) uses a float64 stable sigmoid (scipy.special.expit) on saved logits.
+10. Determinism: seeded Python/NumPy/PyTorch, cuDNN deterministic, seeded loader generator. Bit-exact GPU reproducibility is not guaranteed.
+
+## Verified so far (container, CPU, random weights, synthetic data)
+All blocks, resume (completed runs skipped), classical, evaluation, bootstrap and Holm ran end to end. All five timm models build; layer-wise decay creates per-layer groups for ViT-Tiny and Swin-Tiny. No result in this folder comes from real data yet.

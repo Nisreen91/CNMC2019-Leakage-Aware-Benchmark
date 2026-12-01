@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "exp": "E0b",
+  "model": "ViT-Tiny",
+  "arm": "R",
+  "fold": 1,
+  "seed": 42,
+  "hp_idx": 0,
+  "stain": "none"
+ },
+ "run_id": "E0b__ViT-Tiny__R1__s42__hp0__none",
+ "output_bytes": {
+  "npz": 29337,
+  "pt": 11098843
+ },
+ "hp": {
+  "lr": 5e-05,
+  "wd": 0.05,
+  "layer_decay": 1.0
+ },
+ "schedule": {
+  "max_epochs": 20,
+  "patience": 5,
+  "warmup_epochs": 1,
+  "cosine": true
+ },
+ "best_epoch": 20,
+ "epochs_run": 20,
+ "inner_val_auroc": 0.9878523857312289,
+ "inner_val_logloss": 0.14616653218176226,
+ "train_sec": 616.3940289020538,
+ "total_sec": 628.5489625930786,
+ "device": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "pretrained": true,
+ "finished": "2026-11-27 19:14:17"
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or its outputs, please cite it as below."
+title: "LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification (code, run registry, and saved predictions)"
+version: "2.0.0"
+date-released: "2026-12-01"
+license: MIT
+doi: "10.5281/zenodo.24730741"
+repository-code: "https://github.com/Nisreen91/CNMC2019-Leakage-Aware-Benchmark"
+authors:
+  - family-names: "Albzour"
+    given-names: "Nisreen"
+    affiliation: "School of Systems Science and Industrial Engineering, Binghamton University"
+    orcid: "https://orcid.org/0009-0000-9317-340X"
+keywords:
+  - acute lymphoblastic leukemia
+  - C-NMC 2019
+  - data leakage
+  - subject-disjoint evaluation
+  - model calibration
+  - single-cell classification

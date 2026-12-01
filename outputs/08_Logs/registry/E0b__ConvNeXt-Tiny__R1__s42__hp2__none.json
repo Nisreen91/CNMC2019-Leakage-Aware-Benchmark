@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "exp": "E0b",
+  "model": "ConvNeXt-Tiny",
+  "arm": "R",
+  "fold": 1,
+  "seed": 42,
+  "hp_idx": 2,
+  "stain": "none"
+ },
+ "run_id": "E0b__ConvNeXt-Tiny__R1__s42__hp2__none",
+ "output_bytes": {
+  "npz": 29427,
+  "pt": 55703639
+ },
+ "hp": {
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "layer_decay": 1.0
+ },
+ "schedule": {
+  "max_epochs": 15,
+  "patience": 4,
+  "warmup_epochs": 0,
+  "cosine": false
+ },
+ "best_epoch": 7,
+ "epochs_run": 11,
+ "inner_val_auroc": 0.9883963598211842,
+ "inner_val_logloss": 0.16859098528904082,
+ "train_sec": 423.76565051078796,
+ "total_sec": 437.7531991004944,
+ "device": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "pretrained": true,
+ "finished": "2026-11-27 17:35:50"
+}

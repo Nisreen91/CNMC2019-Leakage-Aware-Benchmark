@@ -1,0 +1,25 @@
+{
+ "spec": {
+  "exp": "E0a",
+  "model": "LightGBM",
+  "arm": "S",
+  "fold": 1,
+  "seed": 42,
+  "hp_idx": 3,
+  "stain": "none"
+ },
+ "run_id": "E0a__LightGBM__S1__s42__hp3__none",
+ "output_bytes": {
+  "npz": 62545
+ },
+ "hp": {
+  "num_leaves": 31,
+  "learning_rate": 0.05
+ },
+ "inner_val_auroc": 0.8971285563751317,
+ "inner_val_logloss": 0.3084073830247166,
+ "total_sec": 28.126156330108643,
+ "device": "cpu",
+ "finished": "2026-11-30 19:12:22",
+ "note": "log-loss on sigmoid of raw score (selection tie-break only)"
+}

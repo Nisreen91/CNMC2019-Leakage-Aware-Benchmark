@@ -1,0 +1,11 @@
+# GPU training runs (Google Colab, Tesla T4). The registry records torch 2.14.1+cu130 for all 363 runs.
+torch==2.14.1
+torchvision
+timm==1.0.31
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+pillow
+lightgbm==4.7.0

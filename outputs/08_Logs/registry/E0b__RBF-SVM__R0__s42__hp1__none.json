@@ -1,0 +1,24 @@
+{
+ "spec": {
+  "exp": "E0b",
+  "model": "RBF-SVM",
+  "arm": "R",
+  "fold": 0,
+  "seed": 42,
+  "hp_idx": 1,
+  "stain": "none"
+ },
+ "run_id": "E0b__RBF-SVM__R0__s42__hp1__none",
+ "output_bytes": {
+  "npz": 65537
+ },
+ "hp": {
+  "C": 1.0
+ },
+ "inner_val_auroc": 0.9025818812152175,
+ "inner_val_logloss": 0.4269337110851014,
+ "total_sec": 18.910829305648804,
+ "device": "cpu",
+ "finished": "2026-11-30 19:36:52",
+ "note": "log-loss on sigmoid of raw score (selection tie-break only)"
+}

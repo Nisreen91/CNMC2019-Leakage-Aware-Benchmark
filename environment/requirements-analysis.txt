@@ -1,0 +1,8 @@
+# Re-analysis of the saved predictions and figures (CPU). Versions used for the reported analysis.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+torch==2.15.0
+timm==1.0.31

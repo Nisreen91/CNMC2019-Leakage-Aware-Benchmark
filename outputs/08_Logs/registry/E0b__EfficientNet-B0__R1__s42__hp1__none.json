@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "exp": "E0b",
+  "model": "EfficientNet-B0",
+  "arm": "R",
+  "fold": 1,
+  "seed": 42,
+  "hp_idx": 1,
+  "stain": "none"
+ },
+ "run_id": "E0b__EfficientNet-B0__R1__s42__hp1__none",
+ "output_bytes": {
+  "npz": 30451,
+  "pt": 8224669
+ },
+ "hp": {
+  "lr": 0.0001,
+  "wd": 0.05,
+  "layer_decay": 1.0
+ },
+ "schedule": {
+  "max_epochs": 15,
+  "patience": 4,
+  "warmup_epochs": 0,
+  "cosine": false
+ },
+ "best_epoch": 9,
+ "epochs_run": 13,
+ "inner_val_auroc": 0.970391615728492,
+ "inner_val_logloss": 0.3250051553581223,
+ "train_sec": 446.38826036453247,
+ "total_sec": 459.31694173812866,
+ "device": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "pretrained": true,
+ "finished": "2026-11-27 13:46:02"
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "model": "EfficientNet-B0",
+  "params_M": 4.008829,
+  "GFLOPs": 0.769072064
+ },
+ {
+  "model": "EfficientNet-B1",
+  "params_M": 6.514465,
+  "GFLOPs": 1.13674592
+ },
+ {
+  "model": "ConvNeXt-Tiny",
+  "params_M": 27.820897,
+  "GFLOPs": 8.909528064
+ },
+ {
+  "model": "ViT-Tiny",
+  "params_M": 5.524609,
+  "GFLOPs": 2.506982784
+ },
+ {
+  "model": "Swin-Tiny",
+  "params_M": 27.520123,
+  "GFLOPs": 8.979598848
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "spec": {
+  "exp": "E2",
+  "model": "Swin-Tiny",
+  "arm": "R",
+  "fold": 2,
+  "seed": 123,
+  "hp_idx": 0,
+  "stain": "none"
+ },
+ "run_id": "E2__Swin-Tiny__R2__s123__hp0__none",
+ "output_bytes": {
+  "npz": 29079,
+  "pt": 55098694
+ },
+ "hp": {
+  "lr": 5e-05,
+  "wd": 0.05,
+  "layer_decay": 1.0
+ },
+ "schedule": {
+  "max_epochs": 20,
+  "patience": 5,
+  "warmup_epochs": 1,
+  "cosine": true
+ },
+ "best_epoch": 18,
+ "epochs_run": 20,
+ "inner_val_auroc": 0.9912667639813886,
+ "inner_val_logloss": 0.11604307345371838,
+ "train_sec": 842.8605263233185,
+ "total_sec": 860.5799527168274,
+ "device": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "pretrained": true,
+ "finished": "2026-11-29 00:04:52"
+}
