@@ -1,0 +1,10 @@
+development	ALL	subject 25	C-NMC_Leukemia/training_data/fold_2/all/UID_25_10_1_all.bmp
+development	ALL	subject 3	C-NMC_Leukemia/training_data/fold_0/all/UID_3_1_1_all.bmp
+development	ALL	subject 22	C-NMC_Leukemia/training_data/fold_0/all/UID_22_10_1_all.bmp
+development	Normal	subject H18	C-NMC_Leukemia/training_data/fold_2/hem/UID_H18_10_1_hem.bmp
+development	Normal	subject H11	C-NMC_Leukemia/training_data/fold_0/hem/UID_H11_10_1_hem.bmp
+development	Normal	subject H20	C-NMC_Leukemia/training_data/fold_2/hem/UID_H20_10_1_hem.bmp
+hold-out	ALL	subject 66	C-NMC_Leukemia/validation_data/C-NMC_test_prelim_phase_data/1029.bmp	(challenge ID UID_66_14_1_all.bmp)
+hold-out	ALL	subject 58	C-NMC_Leukemia/validation_data/C-NMC_test_prelim_phase_data/1000.bmp	(challenge ID UID_58_8_9_all.bmp)
+hold-out	Normal	subject H29	C-NMC_Leukemia/validation_data/C-NMC_test_prelim_phase_data/1062.bmp	(challenge ID UID_H29_12_3_hem.bmp)
+hold-out	Normal	subject H26	C-NMC_Leukemia/validation_data/C-NMC_test_prelim_phase_data/1211.bmp	(challenge ID UID_H26_7_3_hem.bmp)

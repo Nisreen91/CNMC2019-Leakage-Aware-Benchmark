@@ -34,3 +34,14 @@ No numerical result, setting, or image content changed.
 
 Supplementary tables of the revised manuscript are numbered S1 to S11 in order of first citation; the repository files are not named by table number, so no other file changed.
 
+## Figure 1 redesign (1 December 2026)
+
+Figure 1 of the revised manuscript was redesigned. No numerical result, setting, or other figure changed.
+
+| File | Change |
+|---|---|
+| `scripts/make_figure1.py` | Rewritten for the new Figure 1. It now reads the dataset archive (hash checked) and `outputs/03_Data/manifest.csv` to show real, unaltered C-NMC 2019 cell images chosen with a fixed seed (`numpy.random.default_rng(2019)`), and writes PNG (600 dpi), PDF, and SVG. The earlier version remains in the history. |
+| `results/figures/Figure1.png` | Replaced by the new Figure 1. |
+| `results/figures/Figure1_cells_used.txt` | New. The development and hold-out images shown in Figure 1, with their archive paths and challenge IDs. |
+| `README.md` | Updated command for Figure 1. |
+

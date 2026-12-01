@@ -111,7 +111,7 @@ LEAP_WS=outputs python scripts/full_analysis.py my_results          # tables (2,
 python scripts/holdout_effect_holm.py my_results/holdout_effect_bootstrap.csv my_results/holdout_effect_holm11.csv
 python scripts/class_weights.py outputs/03_Data my_results/class_weights_by_training_split.csv
 LEAP_WS=outputs python scripts/make_figs.py outputs my_results my_figures
-python scripts/make_figure1.py my_figures/Figure1.png
+python scripts/make_figure1.py <path>/C-NMC_Leukemia.zip outputs/03_Data/manifest.csv my_figures   # Figure 1 (needs the dataset archive for the cell images)
 LEAP_WS=outputs PRELIM_LOCAL_COPY=1 python scripts/prelim_eval.py   # integrity check and preliminary metrics
 ```
 
