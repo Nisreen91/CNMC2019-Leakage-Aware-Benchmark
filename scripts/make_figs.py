@@ -16,7 +16,7 @@ run = pd.read_csv(os.path.join(A, "per_run_metrics.csv")); main = run[run.condit
 models = [m for m in MODELS if m in set(main.model)]
 os.makedirs(OUT, exist_ok=True)
 
-# ---------- Figure 2: leakage (internal CV vs hold-out AUROC, arms S and R) ----------
+# ---------- Figure 3: leakage (internal CV vs hold-out AUROC, arms S and R) ----------
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
 for ax, col, lab in [(axes[0], "internal_auroc", "Internal CV AUROC"), (axes[1], "holdout_auroc", "Hold-out AUROC")]:
     for j, m in enumerate(models):
@@ -30,7 +30,7 @@ for ax, col, lab in [(axes[0], "internal_auroc", "Internal CV AUROC"), (axes[1],
 axes[0].text(-0.12, 1.02, "a", transform=axes[0].transAxes, weight="bold", fontsize=10)
 axes[1].text(-0.08, 1.02, "b", transform=axes[1].transAxes, weight="bold", fontsize=10)
 axes[0].legend(frameon=False, fontsize=7, loc="lower left")
-fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure2_leakage.png"), facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure3_leakage.png"), facecolor="white"); plt.close(fig)
 
 # ---------- hold-out probabilities per (model, arm, seed) ----------
 man = pd.read_csv(os.path.join(WS, "03_Data", "manifest.csv"), dtype={"subject": str})
@@ -42,7 +42,7 @@ for (c, m, arm, s), folds in groups.items():
     a = E.assemble(folds, labels, subjects)
     store[(m, arm, s)] = a
 
-# ---------- Figure 3: reliability diagrams on hold-out, arm S, pooled over seeds ----------
+# ---------- Figure 2: reliability diagrams on hold-out, arm S, pooled over seeds ----------
 bins = np.linspace(0, 1, C.ECE_BINS + 1)
 fig, axes = plt.subplots(2, 4, figsize=(7.2, 3.9), sharex=True, sharey=True)
 for ax, m in zip(axes.flat, models):
@@ -65,7 +65,7 @@ axes.flat[-1].axis("off")
 handles, labs = axes.flat[2].get_legend_handles_labels()
 axes.flat[-1].legend(handles, labs, frameon=False, loc="center", fontsize=7)
 fig.supxlabel("Mean predicted probability of ALL", fontsize=8); fig.supylabel("Observed proportion of ALL", fontsize=8)
-fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure3_reliability.png"), facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure2_reliability.png"), facecolor="white"); plt.close(fig)
 
 # ---------- Figure 4: paired bootstrap differences vs EfficientNet-B0 (arm S) ----------
 T = pd.read_csv(os.path.join(A, "prespecified_tests_armS_holm.csv"))

@@ -44,7 +44,7 @@ Per model and seed, LEAP reports:
 | `outputs/06_Predictions/` | Saved logits per run: inner validation, outer held-out fold, and hold-out set (`.npz`). |
 | `outputs/03_Data/` | `manifest.csv` (cell index, file name, subject, label, partition, official fold) and `splits.json`. No images. |
 | `results/analysis/` | All tables of the manuscript as CSV (per run, mean ± SD over seeds, leakage, bootstrap tests, Platt parameters). |
-| `results/analysis_addendum/` | Post-hoc Holm adjustment of the 11 hold-out-effect p-values (arithmetic on saved results). |
+| `results/analysis_addendum/` | Post-hoc Holm adjustment of the 11 hold-out-effect p-values, and the class weights of each training split (Supplementary Table S3); both computed from saved files only. |
 | `results/preliminary/` | Integrity check and preliminary metrics of the 363 GPU runs. |
 | `results/complexity/` | Parameters, FLOPs, CPU inference time. |
 | `results/figures/` | Figures 1 to 4 and Supplementary Figs. S1 and S2 (600 dpi). |
@@ -109,6 +109,7 @@ python scripts/verify_code.py                      # library = run archive v3
 ```bash
 LEAP_WS=outputs python scripts/full_analysis.py my_results          # tables (2,000 bootstrap resamples)
 python scripts/holdout_effect_holm.py my_results/holdout_effect_bootstrap.csv my_results/holdout_effect_holm11.csv
+python scripts/class_weights.py outputs/03_Data my_results/class_weights_by_training_split.csv
 LEAP_WS=outputs python scripts/make_figs.py outputs my_results my_figures
 python scripts/make_figure1.py my_figures/Figure1.png
 LEAP_WS=outputs PRELIM_LOCAL_COPY=1 python scripts/prelim_eval.py   # integrity check and preliminary metrics

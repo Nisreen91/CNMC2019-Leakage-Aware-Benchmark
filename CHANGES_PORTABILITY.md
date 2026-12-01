@@ -18,3 +18,19 @@ None of them changes a computation, a setting, a seed, a split, or a reported nu
 | `leap/LEAP_Framework_Specification.md` | A personal e-mail address was removed from one heading (documentation only). This is the only file that differs from the archive. |
 | `leap/README_code.md` | The archive's `README.md`, renamed to avoid a clash with this README; content identical. |
 | `outputs/` | Saved registry, curves, environment log, predictions, manifest, and splits, arranged in the workspace layout the library expects (`03_Data`, `06_Predictions`, `08_Logs`). Files are unchanged. |
+
+## Correction after publication (1 December 2026)
+
+Figure and supplementary-table numbers were made sequential in order of first citation in the revised manuscript.
+No numerical result, setting, or image content changed.
+
+| File | Change |
+|---|---|
+| `results/figures/Figure2_leakage.png` → `results/figures/Figure3_leakage.png` | Renamed only (the leakage figure is now Figure 3). Image unchanged. |
+| `results/figures/Figure3_reliability.png` → `results/figures/Figure2_reliability.png` | Renamed only (the reliability diagrams are now Figure 2). Image unchanged. |
+| `scripts/make_figs.py` | Output file names and two comments updated to the new figure numbers. |
+| `scripts/class_weights.py`, `results/analysis_addendum/class_weights_by_training_split.csv` | New. Class weights of each training split (Supplementary Table S3), computed from the saved splits and labels. |
+| `README.md` | Lists the class-weight script and output. |
+
+Supplementary tables of the revised manuscript are numbered S1 to S11 in order of first citation; the repository files are not named by table number, so no other file changed.
+
