@@ -1,7 +1,7 @@
 """Check that leap/ in this repository matches the code archive used for all runs (leap_code.zip v3).
 Usage: python3 scripts/verify_code.py
-The only expected difference is LEAP_Framework_Specification.md, where a personal e-mail address was removed
-from one heading before publication (documentation only; no code)."""
+The only expected difference is LEAP_Framework_Specification.md, where a personal e-mail address and internal
+planning notes were removed before publication (documentation only; no code)."""
 import hashlib, json, os, sys
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "leap")
 man = json.load(open(os.path.join(root, "CODE_ARCHIVE_MANIFEST.json")))

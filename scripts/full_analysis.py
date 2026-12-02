@@ -77,7 +77,7 @@ P("pre-specified tests:", len(T), "rows; models", E.ALL_MODELS, round(time.time(
 dev = np.where(man["split"].values == "dev")[0]; ho = np.where(man["split"].values == "holdout")[0]
 B = E.baselines(labels, dev, ho); json.dump(B, open(os.path.join(OUT, "baselines.json"), "w"), indent=1)
 
-# ---------------- subject composition (R3.4) ----------------
+# ---------------- subject composition ----------------
 comp = []
 for name, sub in [(f"fold_{k}", man[(man.split == "dev") & (man.fold == k)]) for k in range(3)] + [("holdout", man[man.split == "holdout"])]:
     per = sub.groupby("subject").agg(label=("label", "first"), n=("label", "size"))

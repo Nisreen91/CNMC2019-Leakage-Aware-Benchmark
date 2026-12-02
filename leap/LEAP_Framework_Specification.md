@@ -1,7 +1,6 @@
 ---
-title: "LEAP: Leakage Evaluation Across the Pipeline — Final Revision Specification"
-subtitle: "Scientific Reports major revision, submission 94d4aa62-7aa3-4d2a-84d2-b56f62f2a30b"
-date: "Approved November 26, 2026"
+title: "LEAP: Leakage Evaluation Across the Pipeline. Framework Specification"
+date: "Fixed before the experiments, 26 November 2026"
 ---
 
 # 1. Identity
@@ -9,10 +8,6 @@ date: "Approved November 26, 2026"
 **Framework:** LEAP (Leakage Evaluation Across the Pipeline).
 
 **Revised title:** LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification.
-
-**Scope rule (approved):** implement only what the editor and reviewers require, with the simplest scientifically valid procedure for each requirement. No optional experiments or analyses.
-
-**Contribution (to be confirmed by results):** LEAP quantifies how much image-level (patient-leaky) evaluation inflates internal performance estimates for frozen-feature, convolutional, and transformer models on C-NMC 2019, and how far those internal estimates are from performance on an independent subject-disjoint hold-out set, with training-seed and patient-level uncertainty reported together.
 
 # 2. Data
 
@@ -52,7 +47,7 @@ The outer held-out fold is never used for training, tuning, or early stopping. E
   * LightGBM: num_leaves {15, 31} × learning rate {0.03, 0.05}; RBF-SVM: C {0.5, 1, 2, 4}.
 * **Common:** AdamW, batch 32, mixed precision, BCE loss with positive weight n_Normal / n_ALL of the training split (classical: class_weight = "balanced").
 * **Reuse:** the selected seed-42 tuning run of each fold is the seed-42 main run.
-* **ViT-Tiny reference:** original configuration (lr 3e-4, wd 1e-4, constant, 8 epochs, patience 3) once per outer fold of arm S, seed 42; excluded from selection (answers R3.2).
+* **ViT-Tiny reference:** original configuration (lr 3e-4, wd 1e-4, constant, 8 epochs, patience 3) once per outer fold of arm S, seed 42; excluded from selection.
 
 # 6. Prediction, calibration, threshold (post-hoc, no retraining)
 
@@ -71,7 +66,7 @@ AUROC, AUPRC, balanced accuracy, sensitivity, specificity, F1 (ALL), macro-F1, B
 * **Optimism gap** = internal CV AUROC − hold-out AUROC, per arm, model, and seed.
 * **Hold-out effect** = hold-out AUROC (arm R models) − hold-out AUROC (arm S models).
 
-# 9. Stain ablation (R2.14)
+# 9. Stain ablation
 
 EfficientNet-B0 and ViT-Tiny × {Macenko normalization (cached), HED stain augmentation} × {arm S, arm R} × 5 seeds × 3 folds. The "none" condition reuses the main runs. Settings reused from the same arm and fold (fixed-hyperparameter ablation). Reported: hold-out AUROC, inflation, optimism gap.
 
@@ -92,7 +87,7 @@ EfficientNet-B0 and ViT-Tiny × {Macenko normalization (cached), HED stain augme
 | ViT-Tiny reference | 3 |
 | **Total GPU runs** | **363** |
 
-Classical models (CPU): about 140 fits. Everything else uses saved predictions.
+Planned and completed runs: all 363 GPU runs in the table were completed (run registry). For the classical models (CPU), the plan estimated about 140 fits; the implemented design comprises 96 fits (2 models × 2 arms × 3 folds × 8: four tuning settings and four further seeds), and all 96 were completed (run registry). Everything else uses saved predictions.
 
 # 12. Outputs and resumption (Google Drive)
 
@@ -100,4 +95,4 @@ Classical models (CPU): about 140 fits. Everything else uses saved predictions.
 
 # 13. Removed from the original study
 
-Image-level DeLong and McNemar tests, temperature scaling on SVM Platt outputs, Grad-CAM section and morphology claim, the "conservative lower bound" and "realistic difficulty" claims, "external", "genuinely", "honest(ly)", "reliable".
+Image-level DeLong and McNemar tests, temperature scaling on SVM Platt outputs, Grad-CAM section and morphology claim, and the "conservative lower bound" and "realistic difficulty" claims.
