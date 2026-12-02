@@ -1,12 +1,12 @@
 # LEAP: Leakage Evaluation Across the Pipeline (C-NMC 2019)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24730741.svg)](https://doi.org/10.5281/zenodo.24730741)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24735673.svg)](https://doi.org/10.5281/zenodo.24735673)
 
 Code, run registry, saved predictions, and analysis outputs for the manuscript
 
 **LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification**
 Nisreen Albzour, Binghamton University (ORCID [0009-0000-9317-340X](https://orcid.org/0009-0000-9317-340X)).
-Major revision for *Scientific Reports*, December 2026. Release `v2.0.1`, archived on Zenodo: https://doi.org/10.5281/zenodo.24730741
+Major revision for *Scientific Reports*, December 2026. Release `v2.0.1`, archived on Zenodo: https://doi.org/10.5281/zenodo.24735673 (all versions: https://doi.org/10.5281/zenodo.24730740)
 
 The code of the original submission (preprint [arXiv:2606.24944](https://arxiv.org/abs/2606.24944)) is kept unchanged in
 `cnmc2019_leakageaware_benchmark_multiseed.py`, and its README is in `legacy/README_original_submission.md`.
@@ -143,4 +143,4 @@ publication only, are listed in [CHANGES_PORTABILITY.md](CHANGES_PORTABILITY.md)
 ## 8. Citation and license
 
 Code: MIT License (see `LICENSE`). Derived outputs (predictions, tables) refer to C-NMC 2019 images, which remain under
-their CC BY 3.0 license; please cite the dataset. Citation metadata: [CITATION.cff](CITATION.cff). Archived release: https://doi.org/10.5281/zenodo.24730741
+their CC BY 3.0 license; please cite the dataset. Citation metadata: [CITATION.cff](CITATION.cff). Archived release: https://doi.org/10.5281/zenodo.24735673

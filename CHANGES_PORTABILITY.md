@@ -51,5 +51,5 @@ Patch release for the final revised manuscript. It contains the figure renumberi
 
 | Change | Details |
 |---|---|
-| Version metadata | `CITATION.cff`, `.zenodo.json`, and `README.md` now refer to v2.0.1. The Zenodo DOI is unchanged (10.5281/zenodo.24730741). |
+| Version metadata | `CITATION.cff`, `.zenodo.json`, and `README.md` now refer to v2.0.1. This release is archived on Zenodo as a new version with DOI 10.5281/zenodo.24735673; v2.0.0 keeps DOI 10.5281/zenodo.24730741, and 10.5281/zenodo.24730740 resolves to the latest version. |
 | Table numbering | The pre-specified paired comparisons (former Table 5) are now Supplementary Table S12 of the revised manuscript; the supplementary tables are numbered S1 to S12. No repository file is named by table number, so no file changed. |

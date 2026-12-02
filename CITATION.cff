@@ -4,7 +4,7 @@ title: "LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell
 version: "2.0.1"
 date-released: "2026-12-01"
 license: MIT
-doi: "10.5281/zenodo.24730741"
+doi: "10.5281/zenodo.24735673"
 repository-code: "https://github.com/Nisreen91/CNMC2019-Leakage-Aware-Benchmark"
 authors:
   - family-names: "Albzour"
