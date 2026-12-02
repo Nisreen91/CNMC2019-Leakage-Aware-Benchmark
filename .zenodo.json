@@ -1,7 +1,7 @@
 {
-  "title": "LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification (code, run registry, and saved predictions), v2.0.0",
+  "title": "LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification (code, run registry, and saved predictions), v2.0.1",
   "upload_type": "software",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Code, run registry (363 GPU runs and 96 classical fits), per-epoch training logs, saved predictions, and analysis outputs for the manuscript 'LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification' (major revision for Scientific Reports, December 2026). LEAP trains each of seven models (LightGBM and RBF-SVM on frozen EfficientNet-B0 features; fine-tuned EfficientNet-B0, EfficientNet-B1, ConvNeXt-Tiny, ViT-Tiny, Swin-Tiny) under subject-disjoint and random image-level cross-validation on C-NMC 2019 with five training seeds, and evaluates both on the preliminary-phase set as an independent subject-disjoint hold-out set. All reported numbers can be recomputed on CPU from the saved predictions. The C-NMC 2019 images are not included; they are available from The Cancer Imaging Archive (https://doi.org/10.7937/tcia.2019.dc64i46r, CC BY 3.0).",
   "creators": [
     {"name": "Albzour, Nisreen", "affiliation": "Binghamton University", "orcid": "0009-0000-9317-340X"}

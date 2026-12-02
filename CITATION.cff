@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or its outputs, please cite it as below."
 title: "LEAP: A Subject-Aware Framework for Quantifying Leakage in Leukemia Cell Classification (code, run registry, and saved predictions)"
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-01"
 license: MIT
 doi: "10.5281/zenodo.24730741"

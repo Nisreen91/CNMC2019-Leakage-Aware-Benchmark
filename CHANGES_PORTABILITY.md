@@ -45,3 +45,11 @@ Figure 1 of the revised manuscript was redesigned. No numerical result, setting,
 | `results/figures/Figure1_cells_used.txt` | New. The development and hold-out images shown in Figure 1, with their archive paths and challenge IDs. |
 | `README.md` | Updated command for Figure 1. |
 
+## Release v2.0.1 (1 December 2026)
+
+Patch release for the final revised manuscript. It contains the figure renumbering and the Figure 1 redesign described above. No experiment was rerun, and no setting, prediction, or numerical result changed.
+
+| Change | Details |
+|---|---|
+| Version metadata | `CITATION.cff`, `.zenodo.json`, and `README.md` now refer to v2.0.1. The Zenodo DOI is unchanged (10.5281/zenodo.24730741). |
+| Table numbering | The pre-specified paired comparisons (former Table 5) are now Supplementary Table S12 of the revised manuscript; the supplementary tables are numbered S1 to S12. No repository file is named by table number, so no file changed. |
