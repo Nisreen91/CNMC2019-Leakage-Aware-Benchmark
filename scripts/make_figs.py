@@ -1,9 +1,13 @@
-"""Figures 2-4 and SI figures from saved outputs only. Usage: python3 scripts/make_figs.py outputs results/analysis <out_dir>
-Portability edit (Dec 2026): import path only. Supplementary Fig. S1 shows training loss, validation log-loss and validation AUROC; the Fig. S2 jitter uses a deterministic hash."""
+"""Figures 2-4 and Supplementary Figures S1-S3 from saved outputs only.
+Usage: python3 scripts/make_figs.py outputs results/analysis <out_dir>
+Supplementary Figure S1 shows training loss, inner-validation log-loss, and inner-validation AUROC; the horizontal
+jitter in Supplementary Figure S2 uses a deterministic hash. Supplementary Figure S3 reads
+subject_probability_values_per_seed.csv, written to results/analysis by scripts/subject_level_analysis.py."""
 import os, sys, json, glob, zlib
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator, FuncFormatter
 WS, A, OUT = sys.argv[1:4]
 os.environ["LEAP_WS"] = WS
 sys.path.insert(0, os.environ.get("LEAP_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "leap", "src")))
@@ -71,6 +75,7 @@ fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure2_reliability.png"), fa
 T = pd.read_csv(os.path.join(A, "prespecified_tests_armS_holm.csv"))
 T["model"] = T["A"].str.split(" ").str[1]
 names = {"auroc": "ΔAUROC", "balanced_accuracy": "ΔBalanced accuracy", "brier": "ΔBrier score (lower is better)"}
+_rc4 = plt.rc_context({"xtick.labelsize": 7.5}); _rc4.__enter__()     # x-axis tick labels of Figure 4 only
 fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6), sharey=True)
 order = [m for m in models if m != "EfficientNet-B0"]
 for ax, met in zip(axes, ["auroc", "balanced_accuracy", "brier"]):
@@ -81,7 +86,11 @@ for ax, met in zip(axes, ["auroc", "balanced_accuracy", "brier"]):
         ax.plot([r.ci_low, r.ci_high], [yi, yi], color=c, lw=1.2); ax.plot(r["diff"], yi, "o", color=c, ms=4)
     ax.axvline(0, color="grey", lw=0.8, ls=":"); ax.set_xlabel(names[met], fontsize=7.5)
     ax.set_yticks(y); ax.set_yticklabels(order)
+    # identical x-axis format in all panels: tick spacing 0.05, two decimals, typographic minus sign
+    ax.xaxis.set_major_locator(MultipleLocator(0.05))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace("-", "\u2212") if abs(v) > 1e-12 else "0.00"))
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure4_bootstrap.png"), facecolor="white"); plt.close(fig)
+_rc4.__exit__(None, None, None)
 
 # ---------- SI: training and inner-validation curves by epoch (arm S main runs) ----------
 deep = [m for m in models if m in C.DEEP_MODELS]
@@ -119,4 +128,26 @@ ax.set_ylabel("Subject mean probability of ALL"); ax.set_ylim(0, 1)
 ax.scatter([], [], color=OK[5], marker="o", s=10, label="Normal subjects (n = 15)"); ax.scatter([], [], color=OK[6], marker="s", s=10, label="ALL subjects (n = 13)")
 ax.legend(frameon=False, fontsize=7, loc="lower right"); fig.tight_layout()
 fig.savefig(os.path.join(OUT, "FigureS2_subject_probabilities.png"), facecolor="white"); plt.close(fig)
+
+# ---------- SI: subject mean probability of ALL, development vs hold-out (arm S) ----------
+with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 7, "axes.linewidth": 0.6,
+                     "axes.spines.top": False, "axes.spines.right": False}):
+    DEV, HO = "#7f7f7f", "#1f3a68"
+    sv = pd.read_csv(os.path.join(A, "subject_probability_values_per_seed.csv"), dtype={"subject": str})
+    sv = sv.groupby(["model", "cohort", "subject", "label"], as_index=False).value.mean()
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
+    for ax, (lab, ttl) in zip(axes, ((0, "(a) Normal subjects"), (1, "(b) ALL subjects"))):
+        for i, m in enumerate(MODELS):
+            for dx, co, col in ((-0.18, "development", DEV), (0.18, "holdout", HO)):
+                v = sv[(sv.model == m) & (sv.cohort == co) & (sv.label == lab)].value.values
+                ax.scatter(i + dx + rng.uniform(-0.07, 0.07, len(v)), v, s=5, facecolors="none", edgecolors=col, linewidths=0.5)
+                ax.hlines(np.median(v), i + dx - 0.14, i + dx + 0.14, color=col, lw=1.2)
+        ax.set_xticks(range(len(MODELS))); ax.set_xticklabels(MODELS, rotation=45, ha="right", fontsize=6.5)
+        ax.set_ylim(0, 1); ax.set_title(ttl, loc="left", fontsize=7.5)
+    axes[0].set_ylabel("Subject mean probability of ALL")
+    axes[1].scatter([], [], s=8, facecolors="none", edgecolors=DEV, label="Development (unseen outer fold)")
+    axes[1].scatter([], [], s=8, facecolors="none", edgecolors=HO, label="Hold-out")
+    axes[1].legend(frameon=False, fontsize=6, loc="lower right")
+    fig.savefig(os.path.join(OUT, "FigureS3_prediction_distributions.png"), dpi=600, bbox_inches="tight"); plt.close(fig)
 print("figures done")

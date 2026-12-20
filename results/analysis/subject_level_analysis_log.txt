@@ -1,0 +1,33 @@
+Subject-level analysis | 2026-12-19 23:06:08 | n_boot 2000
+max |reconstructed - main analysis| over threshold, hold-out AUROC and internal CV AUROC: 3.33e-16
+              model arm  cv_auroc_conv_mean  cv_auroc_sw_foldavg_mean  ho_auroc_conv_mean  ho_auroc_sw_mean  gap_conv_mean  gap_sw_mean
+0          LightGBM   S               0.879                     0.861               0.751             0.690          0.128        0.170
+1          LightGBM   R               0.915                     0.872               0.752             0.702          0.163        0.170
+2           RBF-SVM   S               0.875                     0.856               0.773             0.724          0.102        0.132
+3           RBF-SVM   R               0.924                     0.899               0.777             0.725          0.147        0.174
+4   EfficientNet-B0   S               0.926                     0.912               0.879             0.765          0.047        0.147
+5   EfficientNet-B0   R               0.979                     0.963               0.893             0.795          0.085        0.168
+6   EfficientNet-B1   S               0.943                     0.930               0.879             0.776          0.063        0.154
+7   EfficientNet-B1   R               0.987                     0.976               0.888             0.796          0.099        0.180
+8     ConvNeXt-Tiny   S               0.936                     0.924               0.894             0.773          0.042        0.151
+9     ConvNeXt-Tiny   R               0.987                     0.976               0.893             0.769          0.094        0.207
+10         ViT-Tiny   S               0.932                     0.917               0.864             0.736          0.067        0.182
+11         ViT-Tiny   R               0.984                     0.971               0.867             0.757          0.117        0.214
+12        Swin-Tiny   S               0.936                     0.925               0.909             0.797          0.027        0.128
+13        Swin-Tiny   R               0.993                     0.987               0.913             0.810          0.080        0.177
+              model     cls  n_dev_subjects  n_holdout_subjects  dev_median  holdout_median  diff_median  diff_ci_low  diff_ci_high
+0          LightGBM  normal              26                  15       0.418           0.719        0.301        0.211         0.411
+1          LightGBM     ALL              47                  13       0.842           0.847        0.005       -0.038         0.041
+2           RBF-SVM  normal              26                  15       0.429           0.678        0.249        0.118         0.356
+3           RBF-SVM     ALL              47                  13       0.833           0.836        0.002       -0.038         0.043
+4   EfficientNet-B0  normal              26                  15       0.376           0.655        0.279        0.100         0.397
+5   EfficientNet-B0     ALL              47                  13       0.894           0.823       -0.070       -0.141        -0.004
+6   EfficientNet-B1  normal              26                  15       0.304           0.669        0.366        0.188         0.486
+7   EfficientNet-B1     ALL              47                  13       0.902           0.871       -0.032       -0.155         0.004
+8     ConvNeXt-Tiny  normal              26                  15       0.338           0.616        0.277        0.122         0.439
+9     ConvNeXt-Tiny     ALL              47                  13       0.905           0.827       -0.078       -0.159        -0.014
+10         ViT-Tiny  normal              26                  15       0.315           0.659        0.345        0.186         0.433
+11         ViT-Tiny     ALL              47                  13       0.903           0.846       -0.057       -0.131        -0.011
+12        Swin-Tiny  normal              26                  15       0.325           0.614        0.289        0.094         0.435
+13        Swin-Tiny     ALL              47                  13       0.906           0.868       -0.039       -0.153        -0.004
+done 23:06:37

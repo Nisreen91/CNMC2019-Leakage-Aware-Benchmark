@@ -1,0 +1,9 @@
+max |per-seed value - published| (threshold, cell and subject sensitivity/specificity): 1.11e-16
+             model  cell_TP  cell_FN  cell_FP  cell_TN  subj_TP  subj_FN  subj_FP  subj_TN  cell_sens  cell_spec  subj_sens  subj_spec
+0         LightGBM     5478      617     2006     1234       65        0       58       17   0.898769   0.380864   1.000000   0.226667
+1          RBF-SVM     5380      715     1785     1455       65        0       35       40   0.882691   0.449074   1.000000   0.533333
+2  EfficientNet-B0     5646      449     1262     1978       64        1       40       35   0.926333   0.610494   0.984615   0.466667
+3  EfficientNet-B1     5648      447     1336     1904       64        1       43       32   0.926661   0.587654   0.984615   0.426667
+4    ConvNeXt-Tiny     5706      389     1328     1912       62        3       42       33   0.936177   0.590123   0.953846   0.440000
+5         ViT-Tiny     5672      423     1391     1849       65        0       46       29   0.930599   0.570679   1.000000   0.386667
+6        Swin-Tiny     5842      253     1293     1947       65        0       45       30   0.958491   0.600926   1.000000   0.400000

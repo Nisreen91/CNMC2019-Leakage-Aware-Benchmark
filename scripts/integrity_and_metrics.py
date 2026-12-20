@@ -1,24 +1,26 @@
-"""LEAP preliminary read-only check and evaluation (no training, no protocol change).
+"""Integrity check of all runs and per-seed metrics at cell and subject level (read-only; no training).
 
-Part A: integrity of all GPU runs (registry, predictions, checkpoints, curves).
-Part B: preliminary metrics of the 5 deep models, main condition, from saved logits only,
-        using the pre-specified LEAP v3 post-hoc protocol in leap/evaluate.py
-        (Platt per fold model on its own outer fold, Youden threshold on pooled OOF calibrated
-        development predictions, hold-out = mean of the 3 calibrated fold-model probabilities,
-        subject level = mean cell probability per subject).
-Outputs are written to a NEW folder 04_Results/preliminary_<date>/ ; nothing else is changed.
+Part A: integrity of all runs (registry, predictions, checkpoints if present, per-epoch curves).
+Part B: metrics of all seven models in the main condition, from saved logits only, using the pre-specified
+        post-hoc protocol in leap/src/leap/evaluate.py (Platt per fold model on its own outer fold, Youden threshold
+        on pooled out-of-fold calibrated development predictions, hold-out = mean of the three calibrated fold-model
+        probabilities, subject level = mean cell probability per subject). For each model, arm, and seed it reports
+        development (out-of-fold) and hold-out metrics, calibrated and uncalibrated, including accuracy and AURC,
+        which are secondary metrics that were not pre-specified.
+Outputs are written to <LEAP_WS>/04_Results/integrity_and_metrics_<tag>/ (run_info.json, per_seed_metrics.csv,
+summary_mean_sd.csv); nothing else is changed.
 """
 import os, sys, json, re, zipfile, hashlib, time, subprocess, collections
 import numpy as np, pandas as pd
 
-WS = os.environ.get("LEAP_WS", "/content/drive/MyDrive/Scientific_Reports_Revision_2026")
+WS = os.environ.get("LEAP_WS", "outputs")
 os.environ["LEAP_WS"] = WS
 EXPECTED_SHA = "924158233e449b6c0b4085c7902ba610dae864615f5461e1a9c0e8f51c7c7b95"
-CODE_DIR = os.environ.get("LEAP_CODE_DIR", "/content/leap_prelim_code")
-OUT = os.path.join(WS, "04_Results", "preliminary_" + os.environ.get("PRELIM_TAG", time.strftime("%Y%m%d")))
+CODE_DIR = os.environ.get("LEAP_CODE_DIR", "/content/leap_code")
+OUT = os.path.join(WS, "04_Results", "integrity_and_metrics_" + os.environ.get("CHECK_TAG", time.strftime("%Y%m%d")))
 
-# Portability edit (Dec 2026): if the workspace holds leap_code.zip, its hash is checked and it is used, as in the
-# original run; otherwise the identical library in leap/src of this repository is used.
+# If the workspace holds leap_code.zip, its hash is checked and the archive is used; otherwise the identical
+# library in leap/src of this repository is used.
 zp = os.path.join(WS, "02_Source_Code", "leap_code.zip")
 if os.path.exists(zp):
     sha = hashlib.sha256(open(zp, "rb").read()).hexdigest()
@@ -91,7 +93,7 @@ by_id = {e["run_id"]: e for e in entries}
 for rid in sorted(exp_set & set(ids)):
     e = by_id[rid]; s = e["spec"]
     try:
-        if os.environ.get("PRELIM_LOCAL_COPY"):  # checkpoints not copied: check npz bytes vs registry here
+        if os.environ.get("CHECK_LOCAL_COPY"):  # checkpoints not copied: check npz bytes vs registry here
             if "output_bytes" not in e:
                 legacy.append(rid)  # older entry without recorded sizes: v3 done() opens the files instead (npz opened below)
             elif os.path.getsize(C.path("06_Predictions", rid + ".npz")) != e["output_bytes"]["npz"]:
@@ -126,7 +128,7 @@ print("ISSUES:" if issues else "ISSUES: none")
 for i in issues: print("  -", i)
 
 # ------------------------------------------------------------------ Part B: metrics
-print("\n=== PART B: preliminary metrics (main condition, 5 deep models) ===")
+print("\n=== PART B: metrics (main condition, all models) ===")
 
 def acc(y, p, t): return float(((p >= t).astype(int) == y).mean())
 
@@ -210,4 +212,4 @@ for (src, lev, cal), sub in summ.groupby(["source", "level", "calib"], sort=Fals
 print("\nSaved:", OUT)
 for f in sorted(os.listdir(OUT)):
     print("  ", f, os.path.getsize(os.path.join(OUT, f)), "bytes")
-print("PRELIM_DONE")
+print("DONE")

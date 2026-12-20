@@ -1,7 +1,7 @@
 """Parameters, FLOPs, and (with REPS>0) CPU inference time of the deep models.
 Usage: NT=1 REPS=<n> python3 scripts/run_complexity.py <out.json>   (REPS=0: parameters and FLOPs only)
 The reported timings used NT=1 on a shared 2-vCPU cloud VM; see results/complexity/.
-Portability edit (Dec 2026): import path only.
+The LEAP library is imported from leap/src.
 """
 import os, sys, json, time
 sys.path.insert(0, os.environ.get("LEAP_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "leap", "src")))

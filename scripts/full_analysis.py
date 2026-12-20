@@ -2,7 +2,7 @@
 
 Usage: LEAP_WS=outputs python3 scripts/full_analysis.py <out_dir> [n_boot]
 (LEAP_WS = workspace with 03_Data, 06_Predictions, 08_Logs/registry; the repository folder outputs/ has this layout.)
-Portability edit (Dec 2026): the LEAP library is imported from leap/src instead of being extracted from leap_code.zip; the code is identical.
+The LEAP library is imported from leap/src, which is identical to the code archive used for all runs (docs/CODE_PROVENANCE.md).
 Registry entries are loaded directly (integrity verified separately), so checkpoints need not be present.
 """
 import os, sys, json, glob, time, hashlib, zipfile

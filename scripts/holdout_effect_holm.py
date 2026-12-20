@@ -1,6 +1,6 @@
 """Post-hoc Holm adjustment of the 11 hold-out-effect bootstrap p-values (arithmetic on saved results only).
 Usage: python3 scripts/holdout_effect_holm.py results/analysis/holdout_effect_bootstrap.csv <out.csv>
-Used for the sentence on EfficientNet-B0 with HED augmentation in Section 4.5 of the revised manuscript.
+Produces the Holm-adjusted p-values reported for the 11 hold-out-effect tests (Table 3).
 """
 import sys
 import numpy as np, pandas as pd

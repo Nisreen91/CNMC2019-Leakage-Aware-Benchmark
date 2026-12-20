@@ -1,4 +1,4 @@
-"""Class weights for each training split (Supplementary Table S3 of the revised manuscript).
+"""Class weights for each training split (Supplementary Table S3).
 Usage: python3 scripts/class_weights.py outputs/03_Data <out.csv>
 Deep models (leap/src/leap/train.py): BCEWithLogitsLoss(pos_weight = n_normal / n_ALL) on the inner-training cells; Normal weight 1.0.
 LightGBM and RBF-SVM (leap/src/leap/classical.py): class_weight="balanced", i.e. w_c = n / (2 * n_c) on the inner-training cells.

@@ -1,7 +1,7 @@
 """LEAP configuration: all fixed design decisions of the approved specification."""
 import os
 
-WS = os.environ.get("LEAP_WS", "/content/drive/MyDrive/Scientific_Reports_Revision_2026")
+WS = os.environ.get("LEAP_WS", "/content/drive/MyDrive/LEAP_workspace")
 LOCAL = os.environ.get("LEAP_LOCAL", "/content/leap_local")
 ZIP_SHA256 = "8f7b7ac42a6d4861a761121e3c78f32c8c93f53d69fabd74c92b3b708161bccd"
 ZIP_PATH = os.path.join(WS, "03_Data", "C-NMC_Leukemia.zip")
