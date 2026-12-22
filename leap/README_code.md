@@ -7,7 +7,7 @@ LEAP: Leakage Evaluation Across the Pipeline. Implements the analysis specificat
   - `config.py` fixed design: models, seeds, grids, schedules, paths.
   - `data.py` SHA-256 check, extraction (training folds + preliminary hold-out; final-phase test set not used), manifest, 224x224 uint8 cache, Macenko, HED augmentation, dataset.
   - `splits.py` arm S and arm R outer/inner splits with leakage checks.
-  - `models.py` timm models, AdamW with optional layer-wise decay, warm-up + cosine.
+  - `models.py` timm models, AdamW, warm-up + cosine (layer-wise decay: see item 11).
   - `train.py` deep runs, registry, resume, logits and fp16 checkpoints, block enumeration.
   - `classical.py` frozen EfficientNet-B0 features, LightGBM, RBF-SVM.
   - `evaluate.py` Platt, Youden, cell and patient metrics, leakage quantities, two-level bootstrap, Holm.
@@ -34,3 +34,4 @@ LEAP: Leakage Evaluation Across the Pipeline. Implements the analysis specificat
 8. Completion check: a run counts as complete only if its registry entry exists and its outputs (predictions; checkpoint for deep models) exist with the byte sizes recorded at save time (older entries: files opened and checked). Otherwise the run is redone. Resumption is per run, not per epoch.
 9. Numerics: the per-epoch inner-validation AUROC used for early stopping and tuning applies a float32 sigmoid to the logits; for |logit| > ~16.6 this saturates (NumPy may warn 'overflow encountered in exp'). Checked on 128 saved runs: all saved logits finite (max |z| 181.9; 1.45% beyond float32 saturation); AUROC recomputed from float64 logits differs from the logged value by at most 6.4e-5; tuning selection identical in all 30 complete groups. Every run uses the same criterion. Evaluation (evaluate.py) uses a float64 stable sigmoid (scipy.special.expit) on saved logits.
 10. Determinism: seeded Python/NumPy/PyTorch, cuDNN deterministic, seeded loader generator. Bit-exact GPU reproducibility is not guaranteed.
+11. Layer-wise decay (transformers): `models.optimizer` passes `layer_decay` to timm, which stores a per-layer `lr_scale` in the parameter groups. Only timm's own schedulers apply `lr_scale`; the `LambdaLR` scheduler used here does not. All layers were therefore trained with the same learning rate, also in the 66 runs whose registry entry has `layer_decay` 0.75. The four transformer tuning settings correspond to two effective configurations (settings 0 and 1: learning rate 5e-5; settings 2 and 3: 1e-4). The code and the run records are kept as executed.

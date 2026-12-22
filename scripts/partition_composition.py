@@ -43,6 +43,9 @@ for d in reg.values():
     runs[(s['model'], s['arm'])].append(d)
 def ms(v): return f"{st.mean(v):.1f} ± {st.stdev(v):.1f}" if len(v) > 1 else f"{v[0]:.1f}"
 def ms3(v): return f"{st.mean(v):.3f} ± {st.stdev(v):.3f}"
+# transformers: layer-wise decay was not applied by the scheduler (leap/README_code.md, item 11), so settings 0 and 1 are
+# the same effective configuration, as are settings 2 and 3
+def eff(mdl, hp): return hp // 2 if mdl in ('ViT-Tiny', 'Swin-Tiny') else hp
 rows2 = []
 models = ['LightGBM', 'RBF-SVM', 'EfficientNet-B0', 'EfficientNet-B1', 'ConvNeXt-Tiny', 'ViT-Tiny', 'Swin-Tiny']
 for mdl in models:
@@ -54,6 +57,8 @@ for mdl in models:
         row = dict(model=mdl, arm=arm, n_runs=len(R), seeds=' '.join(map(str, seeds)), folds=len(folds),
                    selected_setting_fold0_1_2='/'.join(map(str, hps)),
                    folds_with_setting_different_from_other_arm=sum(sel[(mdl, 'S', k)] != sel[(mdl, 'R', k)] for k in range(3)),
+                   folds_with_effective_configuration_different=sum(
+                       eff(mdl, sel[(mdl, 'S', k)]) != eff(mdl, sel[(mdl, 'R', k)]) for k in range(3)),
                    inner_val_auroc=ms3([d['inner_val_auroc'] for d in R]))
         if deep:
             mx = R[0]['schedule']['max_epochs']

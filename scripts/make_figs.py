@@ -1,4 +1,4 @@
-"""Figures 2-4 and Supplementary Figures S1-S3 from saved outputs only.
+"""Figures 3-5 and Supplementary Figures S1-S3 from saved outputs only.
 Usage: python3 scripts/make_figs.py outputs results/analysis <out_dir>
 Supplementary Figure S1 shows training loss, inner-validation log-loss, and inner-validation AUROC; the horizontal
 jitter in Supplementary Figure S2 uses a deterministic hash. Supplementary Figure S3 reads
@@ -20,7 +20,7 @@ run = pd.read_csv(os.path.join(A, "per_run_metrics.csv")); main = run[run.condit
 models = [m for m in MODELS if m in set(main.model)]
 os.makedirs(OUT, exist_ok=True)
 
-# ---------- Figure 3: leakage (internal CV vs hold-out AUROC, arms S and R) ----------
+# ---------- Figure 4: leakage (internal CV vs hold-out AUROC, arms S and R) ----------
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
 for ax, col, lab in [(axes[0], "internal_auroc", "Internal CV AUROC"), (axes[1], "holdout_auroc", "Hold-out AUROC")]:
     for j, m in enumerate(models):
@@ -34,7 +34,7 @@ for ax, col, lab in [(axes[0], "internal_auroc", "Internal CV AUROC"), (axes[1],
 axes[0].text(-0.12, 1.02, "a", transform=axes[0].transAxes, weight="bold", fontsize=10)
 axes[1].text(-0.08, 1.02, "b", transform=axes[1].transAxes, weight="bold", fontsize=10)
 axes[0].legend(frameon=False, fontsize=7, loc="lower left")
-fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure3_leakage.png"), facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure4_leakage.png"), facecolor="white"); plt.close(fig)
 
 # ---------- hold-out probabilities per (model, arm, seed) ----------
 man = pd.read_csv(os.path.join(WS, "03_Data", "manifest.csv"), dtype={"subject": str})
@@ -46,7 +46,7 @@ for (c, m, arm, s), folds in groups.items():
     a = E.assemble(folds, labels, subjects)
     store[(m, arm, s)] = a
 
-# ---------- Figure 2: reliability diagrams on hold-out, arm S, pooled over seeds ----------
+# ---------- Figure 3: reliability diagrams on hold-out, arm S, pooled over seeds ----------
 bins = np.linspace(0, 1, C.ECE_BINS + 1)
 fig, axes = plt.subplots(2, 4, figsize=(7.2, 3.9), sharex=True, sharey=True)
 for ax, m in zip(axes.flat, models):
@@ -69,13 +69,13 @@ axes.flat[-1].axis("off")
 handles, labs = axes.flat[2].get_legend_handles_labels()
 axes.flat[-1].legend(handles, labs, frameon=False, loc="center", fontsize=7)
 fig.supxlabel("Mean predicted probability of ALL", fontsize=8); fig.supylabel("Observed proportion of ALL", fontsize=8)
-fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure2_reliability.png"), facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure3_reliability.png"), facecolor="white"); plt.close(fig)
 
-# ---------- Figure 4: paired bootstrap differences vs EfficientNet-B0 (arm S) ----------
+# ---------- Figure 5: paired bootstrap differences vs EfficientNet-B0 (arm S) ----------
 T = pd.read_csv(os.path.join(A, "prespecified_tests_armS_holm.csv"))
 T["model"] = T["A"].str.split(" ").str[1]
 names = {"auroc": "ΔAUROC", "balanced_accuracy": "ΔBalanced accuracy", "brier": "ΔBrier score (lower is better)"}
-_rc4 = plt.rc_context({"xtick.labelsize": 7.5}); _rc4.__enter__()     # x-axis tick labels of Figure 4 only
+_rc4 = plt.rc_context({"xtick.labelsize": 7.5}); _rc4.__enter__()     # x-axis tick labels of Figure 5 only
 fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.6), sharey=True)
 order = [m for m in models if m != "EfficientNet-B0"]
 for ax, met in zip(axes, ["auroc", "balanced_accuracy", "brier"]):
@@ -89,7 +89,7 @@ for ax, met in zip(axes, ["auroc", "balanced_accuracy", "brier"]):
     # identical x-axis format in all panels: tick spacing 0.05, two decimals, typographic minus sign
     ax.xaxis.set_major_locator(MultipleLocator(0.05))
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.2f}".replace("-", "\u2212") if abs(v) > 1e-12 else "0.00"))
-fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure4_bootstrap.png"), facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(OUT, "Figure5_bootstrap.png"), facecolor="white"); plt.close(fig)
 _rc4.__exit__(None, None, None)
 
 # ---------- SI: training and inner-validation curves by epoch (arm S main runs) ----------

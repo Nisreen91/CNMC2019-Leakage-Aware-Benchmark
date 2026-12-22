@@ -1,8 +1,8 @@
 {
-  "title": "LEAP Evaluation Framework for Quantifying Subject Level Data Leakage in Acute Lymphoblastic Leukemia Cell Classification (code, run registry, saved predictions, and analysis outputs), v2.1.0",
+  "title": "LEAP Evaluation Framework for Quantifying Subject Level Data Leakage in Acute Lymphoblastic Leukemia Cell Classification (code, run registry, saved predictions, and analysis outputs), v2.2.0",
   "upload_type": "software",
-  "version": "2.1.0",
-  "publication_date": "2026-12-19",
+  "version": "2.2.0",
+  "publication_date": "2026-12-22",
   "description": "Code, run registry (363 GPU runs and 96 classical fits), per-epoch training logs, saved predictions, analysis outputs, and figure scripts for the study 'LEAP Evaluation Framework for Quantifying Subject Level Data Leakage in Acute Lymphoblastic Leukemia Cell Classification'. LEAP trains each of seven models (LightGBM and RBF-SVM on frozen EfficientNet-B0 features; fine-tuned EfficientNet-B0, EfficientNet-B1, ConvNeXt-Tiny, ViT-Tiny, and Swin-Tiny) under subject-disjoint and random image-level cross-validation on C-NMC 2019 with five training seeds, and evaluates both on the preliminary-phase set as an independent subject-disjoint hold-out set. All reported tables and figures can be recomputed on CPU from the saved predictions. The C-NMC 2019 images are not included; they are available from The Cancer Imaging Archive (https://doi.org/10.7937/tcia.2019.dc64i46r, CC BY 3.0).",
   "creators": [
     {

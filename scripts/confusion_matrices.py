@@ -1,4 +1,4 @@
-"""Supplementary Table S17: pooled confusion-matrix counts on the hold-out set, arm S, all seven models.
+"""Figure 2 and Supplementary Table S17: pooled confusion-matrix counts on the hold-out set, arm S, all seven models.
 
 Saved LEAP outputs only. No training, refitting or tuning. For each model and seed, the hold-out
 prediction, the Platt calibration, the development-selected Youden threshold and the subject-level aggregation

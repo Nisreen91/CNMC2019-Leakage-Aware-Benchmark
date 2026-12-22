@@ -1,4 +1,4 @@
-"""Check leap/ against the code archive used for all runs (leap_code.zip v3; SHA-256 per file in
+"""Check leap/ against code archive v3 (leap_code.zip; SHA-256 per file in
 leap/CODE_ARCHIVE_MANIFEST.json). Usage: python3 scripts/verify_code.py
 Expected differences, all non-computational: the default workspace path in src/leap/config.py, the documentation
 in README.md (leap/README_code.md), and LEAP_Framework_Specification.md (personal contact details removed). For

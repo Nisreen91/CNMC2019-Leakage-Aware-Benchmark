@@ -23,10 +23,10 @@ plt.rcParams.update({"font.family": "Liberation Sans", "pdf.fonttype": 42, "svg.
 
 INK, GREY, LINE = "#1A1A1A", "#4D4D4D", "#333333"
 S_COL, R_COL, HO_COL = "#1F5A96", "#B5561B", "#5A5A5A"
-W, H = 180.0, 112.0                                  # mm, Scientific Reports double-column width
+W, H = 180.0, 104.0                                  # mm, Scientific Reports double-column width
 fig = plt.figure(figsize=(W / 25.4, H / 25.4))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
-FT, FB, FS = 12.0, 8.8, 8.0                          # title, box titles, body (pt); nothing below 8 pt
+FB, FS = 8.8, 8.0                                    # box titles, body (pt); nothing below 8 pt
 LW = 0.8
 LH = 3.6                                             # line pitch for 8-pt text (mm)
 
@@ -48,9 +48,6 @@ def arrow(p0, p1, color=LINE, ls="-", lw=LW, style="-|>", ms=6):
 
 def polyline(pts, color=LINE, ls="-", lw=LW):
     xs, ys = zip(*pts); ax.plot(xs, ys, color=color, lw=lw, ls=ls, zorder=3, solid_capstyle="butt")
-
-# ---------------- title ----------------
-txt(W / 2, 107.0, "LEAP Evaluation Framework", FT, bold=True)
 
 # ---------------- rows ----------------
 yS, yR, bh = 72.0, 44.0, 20.0
